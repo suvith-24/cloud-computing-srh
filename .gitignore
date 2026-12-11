@@ -11,3 +11,8 @@ terraform.tfvars
 event-generator/data/
 freight-data/
 *.jsonl
+
+# Added in Session 3: editor swap files and saved Terraform plans
+*.swp
+tfplan
+*.tfplan
