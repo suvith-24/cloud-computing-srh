@@ -19,7 +19,8 @@ spec:
       containers:
         - name: generator
           # Replace PROJECT_ID with your project ID (step 5 does it for you).
-          image: europe-west3-docker.pkg.dev/PROJECT_ID/freight/generator:v1
+          image: generator:v1   # local image loaded into minikube (zero-cost run); on GKE: europe-west3-docker.pkg.dev/PROJECT_ID/freight/generator:v1
+          imagePullPolicy: IfNotPresent
           args: ["stream"]
           env:
             - name: SINK

@@ -11,7 +11,8 @@ spec:
       restartPolicy: Never
       containers:
         - name: generator
-          image: europe-west3-docker.pkg.dev/PROJECT_ID/freight/generator:v1
+          image: generator:v1
+          imagePullPolicy: IfNotPresent
           args: ["batch", "--days", "7", "--out", "/data"]
           volumeMounts:
             - name: data
