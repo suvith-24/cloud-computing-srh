@@ -45,8 +45,13 @@ def receive_event():
     if missing:
         return jsonify(error=f"missing fields: {', '.join(missing)}"), 400
 
-    # TODO (step 3): ocean events belong on Kafka, not here. Return a 400 with
-    # a clear error if event["mode"] isn't "AIR".
+    # Air events only: ocean events travel through Kafka (session 5), so refuse
+    # anything else here, before it reaches Pub/Sub. 400 = the sender's mistake,
+    # so the carrier should fix the event rather than retry it.
+    mode = str(event["mode"]).strip().upper()
+    if mode != "AIR":
+        return jsonify(error=f"this webhook takes AIR events only; mode '{event['mode']}' "
+                             "belongs on the Kafka path"), 400
 
     client = publisher()
     topic_path = client.topic_path(PROJECT_ID, TOPIC)
