@@ -19,7 +19,7 @@ spec:
       containers:
         - name: generator
           # v2 has the Kafka client that works with Kafka 4 (step 1).
-          image: generator:v2   # local image loaded into minikube (zero-cost run); on GKE: europe-west3-docker.pkg.dev/PROJECT_ID/freight/generator:v2
+          image: europe-west3-docker.pkg.dev/cc-suvith-517317/freight/generator:v2
           imagePullPolicy: IfNotPresent
           args: ["stream"]
           env:
