@@ -27,8 +27,16 @@ delayed AS (
 -- event would do to your counts.
 --
 -- Write `* 1.0` before dividing, so Spark and BigQuery both divide as decimals.
+-- LEFT JOIN keeps the shipments that never reported a delay: after the join
+-- their d.shipment_id is NULL, and COUNT ignores NULLs. COUNT(DISTINCT ...)
+-- makes a duplicated ARRIVED or DELAYED event count once, so the raw archive
+-- (duplicates included) and the deduplicated replay give the same numbers.
 SELECT
   a.carrier,
-  a.arrival_date
+  a.arrival_date,
+  COUNT(DISTINCT a.shipment_id) AS shipments_arrived,
+  COUNT(DISTINCT d.shipment_id) AS shipments_delayed,
+  ROUND(1 - COUNT(DISTINCT d.shipment_id) * 1.0 / COUNT(DISTINCT a.shipment_id), 3) AS on_time_share
 FROM arrivals AS a
+LEFT JOIN delayed AS d ON a.shipment_id = d.shipment_id
 GROUP BY a.carrier, a.arrival_date
