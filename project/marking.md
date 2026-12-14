@@ -60,9 +60,9 @@ Present in whatever format you like: slides, a document or your diagrams. A live
 
 ### Who scores
 
-Your board is your group: the other students with your launch customer, plus me. I score all four criteria on the levels above. Your peers rate you from 1 to 5 on three of them: explains your design, handles what-if questions, and defends your redesign. Use the table as a guide: 1 is missing, 5 is excellent.
+Your board is me and every other student in the room that day, not only the ones with your launch customer. I score all four criteria on the levels above. Every student present rates you from 1 to 5 on three of them: explains your design, handles what-if questions, and defends your redesign. Use the table as a guide: 1 is missing, 5 is excellent.
 
-Peers rate in Mentimeter, straight after each presentation and before the next one starts: join with the code on screen and move three sliders. It takes under a minute. Votes are anonymous, and nobody sees the results. Don't rate yourself, and only rate the people in your own group.
+Peers rate in Mentimeter, straight after each presentation and before the next one starts: join with the code on screen and move three sliders. It takes under a minute. Votes are anonymous, and nobody sees the results. Rate everyone who presents that day, whatever their launch customer, but don't rate yourself.
 
 Your board mark is 80% my score and 20% your peers' average.
 
