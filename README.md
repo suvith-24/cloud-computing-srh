@@ -4,6 +4,14 @@ Over five weeks you build a freight-analytics data platform on Google Cloud, lay
 
 Sessions run 16:30–19:00 in seminar room 1.4.
 
+## My platform: SHP05 Vertex Auto Parts
+
+This fork is my platform for launch customer **SHP05 Vertex Auto Parts** (ocean and air; freshness target 2 minutes; budget $150 a month). What I built in each session is in [`docs/`](docs/), with the cost picture in [`docs/cost-estimate.md`](docs/cost-estimate.md).
+
+**How I'd hear that it stopped being fresh:** the Cloud Monitoring alert *Air events are waiting too long* (Terraform in [`sessions/10-production-readiness-and-project-lab/starter`](sessions/10-production-readiness-and-project-lab/starter)) emails me when the oldest unread air event in the `air-events-dataflow` subscription is older than **1 minute**, below Vertex's 2-minute target, so I hear before the customer does. The dashboard *Freight platform* shows the backlog, its age and the Dataflow lag. The budget *Freight platform* emails at 50% and 90% of $150, and when the month is forecast to pass it. Tested on 15 Dec 2026: a test event published at 14:17 UTC opened an incident about 12 minutes later (threshold lowered to 3 minutes for the drill); clearing the subscription with `seek` closed it.
+
+**CI:** every push and pull request runs `terraform fmt` and `validate` on every Terraform folder, and the generator's and the session 7 pipeline's tests ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
 ## Start here
 1. Read the [course overview](COURSE_OVERVIEW.md)
 2. [Set up Google Cloud](setup/gcp.md)
