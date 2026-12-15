@@ -37,7 +37,7 @@ resource "google_project_iam_member" "dataproc_bq_jobs" {
 }
 
 resource "google_bigquery_dataset_iam_member" "dataproc_writes" {
-dataset_id = var.dataset_id
+  dataset_id = var.dataset_id
   role       = "roles/bigquery.dataEditor"
   member     = local.spark
 }
