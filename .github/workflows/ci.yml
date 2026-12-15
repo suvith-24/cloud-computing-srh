@@ -1,0 +1,57 @@
+# CI for your fork. Copy it to .github/workflows/ci.yml at the top of your repo.
+#
+# On every push and every pull request, GitHub runs two jobs on a fresh machine:
+#   terraform: is every .tf file formatted, and does every Terraform folder validate?
+#   python:    do the generator's tests and your pipeline's tests pass?
+# A red cross on the pull request means don't merge yet.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.9.8 # the version you installed in Cloud Shell in session 1
+
+      - name: Format
+        run: terraform fmt -check -recursive -diff
+
+      # Validate checks each folder on its own: syntax, references, types.
+      # -backend=false: it needs no state and no access to Google Cloud.
+      - name: Validate every Terraform folder
+        run: |
+          for dir in $(find . -name '*.tf' -not -path '*/.terraform/*' -exec dirname {} \; | sort -u); do
+            echo "::group::$dir"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+            echo "::endgroup::"
+          done
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: pip install pytest==8.3.4
+
+      - name: Event generator tests
+        working-directory: event-generator
+        run: python -m unittest
+
+      # transforms.py is plain Python, so its tests don't need Beam installed.
+      - name: Pipeline tests (session 7)
+        working-directory: sessions/07-dataflow/starter/pipeline
+        run: python -m pytest tests -q
