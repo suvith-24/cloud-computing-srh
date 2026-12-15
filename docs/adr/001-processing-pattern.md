@@ -1,7 +1,7 @@
 # ADR 001: Lambda architecture, with a lean speed layer
 
 ## Status
-Accepted
+Accepted; the rebuild path for shipment events is replaced by [ADR 004](004-rebuild-by-replay-keep-archive.md) (rates stay batch, as decided here)
 
 Date: 2026-12-11
 
