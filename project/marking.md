@@ -10,12 +10,12 @@ Every component is individual. There is no written exam.
 
 ## Your platform (40%)
 
-The platform you build in the workshops, in your own Google Cloud project, for your launch customer. It's marked on:
+This is the platform you build in the workshops, in your own Google Cloud project, for your launch customer. Your presentation is marked under the board, not here.
 
-- your repo: the README, your code and your Terraform;
-- sections 1 to 4 of your report;
-- your presentation at the board;
-- how well it meets your launch customer's targets for freshness, reliability and budget.
+| Criterion | Weight | What a strong hand-in looks like |
+|---|---|---|
+| It works and meets the targets | 10% | It runs from your Terraform, and you've measured it against your launch customer's targets for freshness, reliability and budget. |
+| Report sections 1 to 4 | 30% | You explain your choices and the trade-offs, using numbers from your own platform. The [report template](report-template.md) says what goes in each section. |
 
 ## The redesign (15%)
 
@@ -28,6 +28,23 @@ In session 11 you get the evolution brief. You design your platform's response t
 - section 5 of your report.
 
 You present the redesign at the board with your diagram, so you don't have to build any of it. If you do build one changed piece as a proof of concept, hand it in with the rest.
+
+| Criterion | Weight | What a strong hand-in looks like |
+|---|---|---|
+| Diagram and ADRs | 5% | The diagram shows what changed, and each major change has an ADR that ties it to the evolution brief. |
+| Cost and migration plan | 5% | The cost is checked against your launch customer's budget, and the migration plan moves to the new platform without losing data. |
+| Report section 5 | 5% | You explain the redesign, name the riskiest step and how you'd roll it back, and say what you changed after the board. |
+
+### Levels for the platform and the redesign
+
+I score each criterion above on the same four levels as the board: missing 0, partial 0.4, solid 0.7 and excellent 1.0, times the criterion's weight.
+
+| Level | It works and meets the targets | The report | Redesign hand-in |
+|---|---|---|---|
+| Missing | It doesn't deploy, or nothing is measured | Lists the services and what they do | Missing pieces, or no link to the brief |
+| Partial | It runs, but targets are claimed rather than measured | Explains the choices, but not what was rejected | A diagram and ADRs, but no cost or migration |
+| Solid | It runs from Terraform, and each target is measured | Trade-offs, backed by numbers from your own platform | Each change tied to the brief, costed, with a migration plan that works |
+| Excellent | Measured against every target, with any miss explained and a fix proposed | Every choice tied back to the launch customer's targets, and honest about what failed and what you changed | Knows the riskiest step and the rollback, and shows what changed after the board |
 
 ## The board (35%)
 
