@@ -43,3 +43,24 @@ Every part running all 730 hours of a month, priced from **my own bill's unit ra
 - **What I'd change first:** move the ocean feed from **Kafka to Pub/Sub**, as the air feed already is. That removes the GKE node, its disks and endpoint (≈ €127) and brings the platform to ≈ €148, just inside the budget.
 - **What Vertex would lose:** the 30-day Kafka log. Pub/Sub keeps acknowledged messages for at most 7 days (seek), so a Kappa rebuild further back than a week would replay from the raw archive in Cloud Storage instead (which session 8 showed works, and which keeps everything). Per-key ordering moves to Pub/Sub ordering keys.
 - **Next step if that's still too tight:** replace the Dataflow job for `live_events` with a BigQuery subscription plus a deduplicating view (seconds of freshness, ≈ €0 at this volume), keeping Dataflow only for the windowed departures, or running it on a schedule.
+
+## The redesign: 25 shippers (session 11)
+
+The evolution brief: 25 shippers, about four times today's events, and an average cost of **half Vertex's budget per shipper: $75 (≈ €70) a month**. Design in [`architecture/v2.md`](architecture/v2.md): no GKE or Kafka, shared tables with `shipper_id` ([ADR 007](adr/007-multi-tenancy-shared-tables.md)), a staging and a prod project. Same unit rates as above (my own bill).
+
+| Part | Shared or per shipper | Per month, all 25 | Per shipper |
+|---|---|---|---|
+| Dataflow streaming job (1 e2-standard-2 worker, autoscaling to 2 at peaks; ≈ €0.18/worker-hour) | Shared | ≈ €200 | €8.00 |
+| Pub/Sub (ocean + air, ≈ 30,000 events a day) | Shared | ≈ €1 | €0.04 |
+| App Engine webhook (F1, mostly inside the free tier) | Shared | ≈ €5 | €0.20 |
+| Staging project (Dataflow ~2 hours a working day for tests, small tables) | Shared | ≈ €10 | €0.40 |
+| Monitoring alerts, Cloud Scheduler, Secret Manager, Terraform state bucket | Shared | ≈ €3 | €0.12 |
+| BigQuery storage and queries (≈ 1 GB and ≈ 80 GB of queries per shipper; first 1 TB of queries free) | Per shipper | ≈ €10 | €0.40 |
+| Dual-region archive (≈ 1 GB per shipper, plus operations) | Per shipper | ≈ €3 | €0.12 |
+| Daily benchmark and per-shipper reports and files (scheduled queries, Cloud Run jobs) | Per shipper | ≈ €2 | €0.08 |
+| **Total** | | **≈ €234** | **≈ €9.40** |
+
+- **Against the target:** ≈ €9.40 per shipper against ≈ €70: **well inside**. Most of the saving is removing the GKE node (≈ €127) and sharing one Dataflow worker 25 ways instead of one per customer.
+- **Vertex's own extras** (daily at-risk list, nightly ERP file by SFTP) are a scheduled query and a Cloud Run job of a few seconds each: under €1 a month, inside "per shipper" above.
+- **The 26th shipper adds ≈ €0.60 a month**: its storage, its queries and its share of files and archive. The step change comes only when Pub/Sub throughput needs a third Dataflow worker (+≈ €130): one worker handles thousands of events a second, so that is far beyond 26 shippers at today's rates.
+- **Biggest risk to the number:** query volume. A shipper whose dashboards scan full tables can cost more than the rest together, which is why tables are partitioned by day, clustered by `shipper_id`, and each shipper's queries carry a cost label and a per-user quota.
