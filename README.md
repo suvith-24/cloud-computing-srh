@@ -36,10 +36,11 @@ flowchart LR
   df --> raw[("Cloud Storage raw archive<br/>every message, as received")]
   df --> live[("BigQuery live_events<br/>+ view live_status")]
   df --> dep[("BigQuery departures_by_port<br/>5-min windows")]
-  raw --> rebuild["rebuild: replay (Dataflow --replay)<br/>or Spark on Dataproc"] --> rel[("carrier_reliability per day")]
+  kafka -. "replay the 30-day log" .-> replay["Rebuild A: replay<br/>(Dataflow --replay)"] --> rel[("carrier_reliability per day<br/>for the exec view")]
+  raw -. "read every file" .-> spark["Rebuild B: Spark<br/>on Dataproc"] --> rel
+  live --> ops["Ops view:<br/>latest status per shipment"]
   files["daily rate + schedule files"] --> rawf[("Cloud Storage")] --> cur[("BigQuery rates, bookings, schedules")]
   ps -. "oldest unread > 1 min" .-> alert["Cloud Monitoring alert → email"]
-  ci["GitHub Actions CI<br/>terraform fmt/validate · tests"] -.-> gke
 ```
 
 Production plan: ocean events move to Pub/Sub ([ADR 003](docs/adr/003-ocean-events-kafka-then-pubsub.md)), tables are rebuilt by replay with the archive kept ([ADR 004](docs/adr/004-rebuild-by-replay-keep-archive.md)), BigQuery stays the serving layer ([ADR 005](docs/adr/005-bigquery-not-databricks.md)), and schema versions are mapped at the parse step ([ADR 006](docs/adr/006-normalise-schema-versions-at-parse.md)).

@@ -64,3 +64,14 @@ The evolution brief: 25 shippers, about four times today's events, and an averag
 - **Vertex's own extras** (daily at-risk list, nightly ERP file by SFTP) are a scheduled query and a Cloud Run job of a few seconds each: under €1 a month, inside "per shipper" above.
 - **The 26th shipper adds ≈ €0.60 a month**: its storage, its queries and its share of files and archive. The step change comes only when Pub/Sub throughput needs a third Dataflow worker (+≈ €130): one worker handles thousands of events a second, so that is far beyond 26 shippers at today's rates.
 - **Biggest risk to the number:** query volume. A shipper whose dashboards scan full tables can cost more than the rest together, which is why tables are partitioned by day, clustered by `shipper_id`, and each shipper's queries carry a cost label and a per-user quota.
+
+### After the board: a monthly allowance instead of only a hard limit
+
+At the board on 18 December, my professor asked why I limit each shipper. BigQuery charges for the data each query reads, so one heavy shipper could raise the cost for everyone. But a hard limit could also stop a shipper in the middle of their work. So I changed the plan:
+
+- **Monthly allowance:** every shipper gets a fixed amount of query data in its price. I would start from the ≈ 80 GB a month this estimate assumes and adjust it with real usage.
+- **Warning:** the shipper and the on-call engineer hear at 80% of the allowance. Queries carry a shipper label, and a daily job adds up what each one used.
+- **Extra use is charged,** so a heavy shipper pays for itself and the others don't.
+- **A daily limit stays as a safety stop,** set high, only to catch a runaway query.
+
+This doesn't change the totals above. It changes who pays when one shipper uses more than expected.
