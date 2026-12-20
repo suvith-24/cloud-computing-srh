@@ -24,7 +24,7 @@ Evidence from my own platform:
 For **production** we choose **Pub/Sub for ocean events (option 2)**. The platform as built keeps Kafka until the hand-in, because the course work (sessions 7–8) runs on it and the board may ask to see it.
 
 ## Consequences
-- **Cost:** saves ≈ €127 a month: the platform goes from ≈ €275 to ≈ €148, just inside $150. Pub/Sub at Vertex's volume stays in the free tier.
+- **Cost:** saves ≈ €127 a month: the platform goes from ≈ €275 to ≈ €148, right at the limit (counting euros as dollars, as the workshop suggests; converted exactly it is slightly over). Pub/Sub at Vertex's volume stays in the free tier.
 - **Freshness:** unchanged: Dataflow reads Pub/Sub in seconds, as it already does for air (2–3 s measured).
 - **Complexity:** less: no brokers, Strimzi operator, disks or `vpc` listener to run; one messaging service for both modes. The pipeline's Kafka read becomes a second Pub/Sub read.
 - **Not built yet:** the platform still runs the ocean feed on Kafka; the change is the producers' `SINK` setting, a new topic and subscription in Terraform, and the pipeline's Kafka read.

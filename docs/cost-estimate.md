@@ -40,7 +40,7 @@ Every part running all 730 hours of a month, priced from **my own bill's unit ra
 
 - **Over budget by about €125 (≈ 80%)**: ≈ €275 a month against $150. The budget alert I created in session 10 will say so: it emails at 50%, 90% and on the forecast for 100%.
 - **The most expensive parts** are the two always-on machines: the **Dataflow worker** (≈ €145) and the **GKE node running Kafka** (≈ €127 with its disks and endpoint). Both are needed by the current design: Dataflow gives the 2–3 second freshness (target: 2 minutes), Kafka gives the replayable ocean log behind the Kappa rebuild.
-- **What I'd change first:** move the ocean feed from **Kafka to Pub/Sub**, as the air feed already is. That removes the GKE node, its disks and endpoint (≈ €127) and brings the platform to ≈ €148, just inside the budget.
+- **What I'd change first:** move the ocean feed from **Kafka to Pub/Sub**, as the air feed already is. That removes the GKE node, its disks and endpoint (≈ €127) and brings the platform to ≈ €148, right at the limit (counting euros as dollars, as the workshop suggests; converted exactly it is slightly over).
 - **What Vertex would lose:** the 30-day Kafka log. Pub/Sub keeps acknowledged messages for at most 7 days (seek), so a Kappa rebuild further back than a week would replay from the raw archive in Cloud Storage instead (which session 8 showed works, and which keeps everything). Per-key ordering moves to Pub/Sub ordering keys.
 - **Next step if that's still too tight:** replace the Dataflow job for `live_events` with a BigQuery subscription plus a deduplicating view (seconds of freshness, ≈ €0 at this volume), keeping Dataflow only for the windowed departures, or running it on a schedule.
 

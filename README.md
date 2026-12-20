@@ -12,7 +12,7 @@ This fork is my freight-analytics platform for launch customer **SHP05 Vertex Au
 |---|---|---|---|
 | Freshness | 2 minutes | **2–3 s** behind real time for live shipment status | ✅ |
 | Reliability | 65% on time on every ocean lane, 95% on every air lane | ocean lanes 50–61%; air lanes on time on a small sample | ❌ ocean |
-| Budget | $150 a month | ≈ €275 a month in production; ≈ €148 after moving ocean events to Pub/Sub | ❌ → ✅ planned |
+| Budget | $150 a month | ≈ €275 a month in production; ≈ €148 after moving ocean events to Pub/Sub | ❌ today; at the limit once ocean moves to Pub/Sub (planned) |
 
 Details: [`docs/metrics.md`](docs/metrics.md) · [`docs/cost-estimate.md`](docs/cost-estimate.md) · decisions in [`docs/adr/`](docs/adr/).
 
