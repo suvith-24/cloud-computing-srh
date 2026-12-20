@@ -3,7 +3,7 @@
 **Student:** Suvith
 **Module:** Cloud Computing and Data Architectures, SRH Hamburg, December 2026
 
-I used two AI tools: **Claude** (Anthropic, in the Claude Code desktop app) and **ChatGPT** (OpenAI). The prompts below are summarised, not copied word for word, and routine commands are left out. The ChatGPT prompts are written from memory, because that chat history is on my other laptop.
+I used two AI tools: **Claude** (Anthropic, in the Claude Code desktop app) and **ChatGPT** (OpenAI). The prompts below are summarised, not copied word for word, and routine commands are left out.
 
 ## How I worked
 
@@ -69,7 +69,7 @@ I used two AI tools: **Claude** (Anthropic, in the Claude Code desktop app) and 
 
 ## C. ChatGPT: understanding and reviewing
 
-| # | Prompt (from memory) | How I used the answer |
+| # | Prompt (summarised) | How I used the answer |
 |---|---|---|
 | 1 | Explain how Terraform and the GCP resources in my project work together | To understand my Terraform configuration and how it is deployed |
 | 2 | Explain the difference between Pub/Sub and Kafka for shipment events | When I reviewed my messaging design |
