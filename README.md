@@ -16,6 +16,20 @@ This fork is my freight-analytics platform for launch customer **SHP05 Vertex Au
 
 Details: [`docs/metrics.md`](docs/metrics.md) · [`docs/cost-estimate.md`](docs/cost-estimate.md) · decisions in [`docs/adr/`](docs/adr/).
 
+### Hand-in (20 December 2026)
+
+| Part | Where |
+|---|---|
+| Report, sections 1–5 | [`docs/report.md`](docs/report.md) · [PDF](docs/SHP05-Vertex-project-report.pdf) |
+| Architecture today (v1) | [Diagram below](#architecture-as-built) |
+| Redesign for 25 shippers (v2) | [`docs/architecture/v2.md`](docs/architecture/v2.md) · [impact of each requirement](docs/redesign/impact.md) |
+| Decisions (ADRs 001–010) | [`docs/adr/`](docs/adr/) |
+| Cost against the budget | [`docs/cost-estimate.md`](docs/cost-estimate.md) |
+| Migration plan | [`docs/redesign/migration-plan.md`](docs/redesign/migration-plan.md) |
+| Measured results | [`docs/metrics.md`](docs/metrics.md) |
+| Board slides, 18 December | [`docs/board/`](docs/board/SHP05-Vertex-architecture-board-2026-12-18.pptx) |
+| AI prompts | [`project/prompts/`](project/prompts/claude-code-sessions.md) |
+
 ### What it does for Vertex
 
 - **Ops view, live:** where every shipment is now, and which ocean containers have reported a delay, 2–3 seconds after the event (`freight.live_status`), so the part can be flown in time.
